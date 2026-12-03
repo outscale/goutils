@@ -3,6 +3,7 @@ package sanitize
 
 func init() {
 	serviceFields[Request]["oapi"] = map[string]string{
+		"AdditionalEmails": PII,
 		"BgpKey": Sensitive,
 		"City": PII,
 		"Country": PII,
@@ -17,6 +18,8 @@ func init() {
 		"Password": Sensitive,
 		"PhoneNumber": PII,
 		"PrivateKey": Sensitive,
+		"QueryIpAddresses": PII,
+		"QueryUserAgents": PII,
 		"SecretKey": Sensitive,
 		"StateProvince": PII,
 		"UserEmail": PII,
