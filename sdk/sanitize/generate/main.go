@@ -78,6 +78,21 @@ func fetchFields(pkgName, suffix string) ([]HTTPField, error) {
 	return fields, nil
 }
 
+func typeIdent(expr ast.Expr) *ast.Ident {
+	switch t := expr.(type) {
+	case *ast.Ident:
+		return t
+	case *ast.StarExpr:
+		return typeIdent(t.X)
+	case *ast.ArrayType:
+		return typeIdent(t.Elt)
+	case *ast.MapType:
+		return typeIdent(t.Value)
+	default:
+		return nil
+	}
+}
+
 func fetchFieldsIn(pkg *packages.Package, match func(name string) bool) []HTTPField {
 	var fields []HTTPField
 	done := map[string]bool{}
@@ -92,14 +107,12 @@ func fetchFieldsIn(pkg *packages.Package, match func(name string) bool) []HTTPFi
 						if len(field.Names) == 0 {
 							continue
 						}
-						typ := field.Type
-						if star, ok := typ.(*ast.StarExpr); ok {
-							typ = star.X
-						}
-						ident, ok := typ.(*ast.Ident)
-						if !ok {
+
+						ident := typeIdent(field.Type)
+						if ident == nil {
 							continue
 						}
+
 						// Adding fields of the field type
 						if !done[ident.Name] {
 							fields = append(fields, fetchFieldsIn(pkg, func(name string) bool { return name == ident.Name })...)
