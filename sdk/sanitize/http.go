@@ -160,6 +160,7 @@ const (
 const (
 	stateNone = iota
 	stateObject
+	stateArray
 	stateKey
 	stateExpectColon
 	stateExpectValue
@@ -194,20 +195,27 @@ func (s HTTPSanitizer) sanitizeJSON(src []byte, typ int, service string) []byte 
 	escape := false
 	for _, c := range src {
 		switch {
+		// check for token first, as a delimiter can be part of a token
+		case (c != '"' || escape) && (state.current() == stateKey || state.current() == stateValue):
+			token = append(token, c)
 		case c == '{':
 			if state.current() == stateExpectValue {
 				state.pop()
 			}
 			state.add(stateObject)
-		case state.current() == stateNone:
-			// not an object, abort
-			return src
-		case c == '}':
+		case c == '[':
+			if state.current() == stateExpectValue {
+				state.pop()
+			}
+			state.add(stateArray)
+		case c == '}' || c == ']':
 			state.pop()
 		case c == '"' && !escape:
 			switch state.current() {
 			case stateObject:
 				state.add(stateKey)
+			case stateArray:
+				state.add(stateValue)
 			case stateKey:
 				redact = slices.Contains(s.sensitivities, serviceFields.sensivityFor(typ, service, string(token)))
 
@@ -230,8 +238,9 @@ func (s HTTPSanitizer) sanitizeJSON(src []byte, typ int, service string) []byte 
 		case c == ':' && state.current() == stateExpectColon:
 			state.pop()
 			state.add(stateExpectValue)
-		case state.current() == stateKey || state.current() == stateValue:
-			token = append(token, c)
+		// everything not a string and not a whitespace is also a token (number, bool, null)
+		case state.current() == stateExpectValue && c > ' ':
+			state.pop()
 		}
 		if c == '\\' {
 			escape = !escape

@@ -72,4 +72,18 @@ func TestStruct(t *testing.T) {
 			assert.Equal(t, vm.CreationDate.String(), sanitized.CreationDate.String())
 		}
 	})
+	t.Run("arrays fields are redacted", func(t *testing.T) {
+		resp := osc.ReadAccountsResponse{
+			Accounts: &[]osc.Account{{
+				AccountId:        new("foo"),
+				AdditionalEmails: &[]string{"value"},
+			}},
+		}
+		sanitized := sanitize.Struct(resp)
+		require.NotNil(t, sanitized.Accounts)
+		require.Len(t, *sanitized.Accounts, 1)
+		assert.NotEqual(t, sanitize.Redacted, *(*sanitized.Accounts)[0].AccountId, "non pii field must not have been redacted")
+		assert.Equal(t, sanitize.Redacted, (*(*sanitized.Accounts)[0].AdditionalEmails)[0], "pii field must have been redacted")
+		assert.NotEqual(t, sanitize.Redacted, *(*resp.Accounts)[0].AdditionalEmails, "source struct must not have been modified")
+	})
 }
