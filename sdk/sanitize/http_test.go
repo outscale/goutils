@@ -127,6 +127,39 @@ func TestHTTPRequest(t *testing.T) {
 		)
 		_, _ = cl.CreateUser(t.Context(), r)
 	})
+	t.Run("delimiters in values do not break parsing", func(t *testing.T) {
+		r := osc.CreateUserRequest{
+			UserName:  "foo",
+			UserEmail: new("user,name}@[example].com"),
+		}
+		l := testLogger{
+			assertRequestBody: func(body string) {
+				assert.Equal(t, `{"UserEmail":"[REDACTED]","UserName":"[REDACTED]"}`, body) //nolint: testifylint
+			},
+		}
+		cl := testOscClient(
+			t, l,
+			osc.CreateUserResponse{},
+		)
+		_, _ = cl.CreateUser(t.Context(), r)
+	})
+	t.Run("arrays are redacted", func(t *testing.T) {
+		r := osc.ReadApiLogsRequest{
+			Filters: &osc.FiltersApiLog{
+				QueryIpAddresses: &[]string{"0.0.0.0/0"},
+			},
+		}
+		l := testLogger{
+			assertRequestBody: func(body string) {
+				assert.Equal(t, `{"Filters":{"QueryIpAddresses":["[REDACTED]"]}}`, body) //nolint: testifylint
+			},
+		}
+		cl := testOscClient(
+			t, l,
+			osc.ReadApiLogsResponse{},
+		)
+		_, _ = cl.ReadApiLogs(t.Context(), r)
+	})
 }
 
 func TestHTTPResponse(t *testing.T) {
