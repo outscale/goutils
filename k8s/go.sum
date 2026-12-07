@@ -24,6 +24,8 @@ github.com/mattn/go-isatty v0.0.20 h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWE
 github.com/mattn/go-isatty v0.0.20/go.mod h1:W+V8PltTTMOvKvAeJH7IuucS94S2C6jfK/D7dTCTo3Y=
 github.com/oapi-codegen/runtime v1.9.1 h1:77xKS3fIvTBRSCivMyY79002dqH1SMCunGjm/vB9eXY=
 github.com/oapi-codegen/runtime v1.9.1/go.mod h1:jDd+iW9sT//NMDhIne8laRtI2Zq+z1QmUNidsql+M64=
+github.com/outscale/goutils/sdk v0.0.13 h1:nas6T9GtwLruC0yhTzt6F/Nole7hsMKpNDcskIsAcfQ=
+github.com/outscale/goutils/sdk v0.0.13/go.mod h1:l00fzMXbT7jVtgW7GEY2EYXRObU0UpFEEmAS1GcTZQ0=
 github.com/outscale/osc-sdk-go/services/oks/v3 v3.0.0-rc.7 h1:Jz5V6YS/qNigVcx4U6IuRNOeY2CVsD/LogWBOJZabwY=
 github.com/outscale/osc-sdk-go/services/oks/v3 v3.0.0-rc.7/go.mod h1:c2MoO5XkJ/oygSx9cOMMPhyLWrh3zgsyARKWVys+Mws=
 github.com/outscale/osc-sdk-go/services/osc/v3 v3.0.0-rc.7 h1:MvSN9aLzkjUAjaABVDpW5t2n49A1Fdf/XVjSPOSC61I=
