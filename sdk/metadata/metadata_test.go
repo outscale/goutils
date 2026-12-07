@@ -93,3 +93,12 @@ func TestGetDeviceMapping(t *testing.T) {
 	assert.NotEmpty(t, mapping["root"])
 	assert.NotEmpty(t, mapping["ami"])
 }
+
+func TestNicMeta(t *testing.T) {
+	mac, err := metadata.GetMAC(t.Context())
+	require.NoError(t, err)
+	assert.NotEmpty(t, mac)
+	net, err := metadata.GetNicMetadata(t.Context(), mac, metadata.NicNetID)
+	require.NoError(t, err)
+	assert.NotEmpty(t, net)
+}

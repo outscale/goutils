@@ -37,6 +37,16 @@ func MockInstanceID(id string) {
 	mock(metadata.InstanceID, id)
 }
 
+func MockMAC(mac string) {
+	mock(metadata.MAC, mac)
+}
+
+func MockNIC(mac, account, net string) {
+	MockMAC(mac)
+	mock(path.Join(metadata.NicMetadataPrefix, mac, metadata.NicNetID), net)
+	mock(path.Join(metadata.NicMetadataPrefix, mac, metadata.NicAccountID), account)
+}
+
 func MockDevideMappings(mappings map[string]string) {
 	if mappings == nil {
 		mappings = map[string]string{}
