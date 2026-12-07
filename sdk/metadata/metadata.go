@@ -178,9 +178,6 @@ func (s *Service) fetchList(ctx context.Context, p string) ([]string, error) {
 	var l []string
 	scan := bufio.NewScanner(strings.NewReader(res))
 	for scan.Scan() {
-		if err != nil {
-			return nil, err
-		}
 		l = append(l, scan.Text())
 	}
 	if scan.Err() != nil {
