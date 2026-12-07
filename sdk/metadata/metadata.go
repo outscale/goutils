@@ -30,6 +30,22 @@ const (
 	DeviceMapping    = "block-device-mapping/"
 	MAC              = "mac"
 	Tags             = "tags"
+
+	// NIC metadata
+	NicMetadataPrefix   = "network/interfaces/macs"
+	NicDeviceNumber     = "device-number"          // The number of the Ethernet device for the network interface.
+	NicGatewayIPv4      = "gateway-ipv4"           // The private IP for the gateway.
+	NicInterfaceID      = "interface-id"           // The ID of the network interface.
+	NicLocalHostname    = "local-hostname"         // The private DNS for the network interface.
+	NicLocalIP4s        = "local-ip4s"             // One or several private IPs for the network interface.
+	NicAccountID        = "owner-id"               // The OUTSCALE account ID of the owner of the network interface.
+	NicPublicHostname   = "public-hostname"        // The public DNS, if any, for the network interface.
+	NicPublicIPv4       = "public-ipv4s"           // One or several public IPs for the network interface.
+	NicSecurityGroupIDs = "security-group-ids"     // A list of security group IDs for the network interface.
+	NicSecurityGroups   = "security-groups"        // A list of security group names for the network interface.
+	NicSubnetID         = "subnet-id"              // The ID of the Subnet for the network interface.
+	NicSubnetCIDR       = "subnet-ipv4-cidr-block" // In a Net, a range of IPs for the Subnet, in CIDR notation.
+	NicNetID            = "vpc-id"                 // In a Net, the ID of the Net for the network interface.
 )
 
 func getRegion(az string) string {
@@ -128,6 +144,10 @@ func (s *Service) GetInstanceType(ctx context.Context) (string, error) {
 
 func (s *Service) GetMAC(ctx context.Context) (string, error) {
 	return s.fetch(ctx, MAC)
+}
+
+func (s *Service) GetNicMetadata(ctx context.Context, mac, name string) (string, error) {
+	return s.fetch(ctx, path.Join(NicMetadataPrefix, mac, name))
 }
 
 func (s *Service) GetPlacementCluster(ctx context.Context) (string, error) {
@@ -262,6 +282,11 @@ func GetOMIID(ctx context.Context) (string, error) {
 // GetMAC fetches the MAC from the metadata server.
 func GetMAC(ctx context.Context) (string, error) {
 	return DefaultService.GetMAC(ctx)
+}
+
+// GetNicMetadata returns a piece of information about a nic
+func GetNicMetadata(ctx context.Context, mac, name string) (string, error) {
+	return DefaultService.GetNicMetadata(ctx, mac, name)
 }
 
 // GetPlacementCluster fetches the cluster where the VM is located.

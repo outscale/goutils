@@ -64,3 +64,21 @@ func TestMockDeviceMapping(t *testing.T) {
 		}, mappings)
 	}
 }
+
+func TestMockNic(t *testing.T) {
+	mocks_metadata.Setup()
+	defer mocks_metadata.Teardown()
+
+	mocks_metadata.MockNIC("mac-foo", "account-foo", "vpc-foo")
+
+	mac, err := metadata.GetMAC(t.Context())
+	require.NoError(t, err)
+	assert.Equal(t, "mac-foo", mac)
+
+	account, err := metadata.GetNicMetadata(t.Context(), mac, metadata.NicAccountID)
+	require.NoError(t, err)
+	assert.Equal(t, "account-foo", account)
+	net, err := metadata.GetNicMetadata(t.Context(), mac, metadata.NicNetID)
+	require.NoError(t, err)
+	assert.Equal(t, "vpc-foo", net)
+}
