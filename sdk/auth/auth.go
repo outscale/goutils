@@ -5,8 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/outscale/goutils/sdk/ptr"
-	"github.com/outscale/osc-sdk-go/v3/pkg/osc"
+	"github.com/outscale/osc-sdk-go/services/osc/v3"
 )
 
 // ErrInvalidCredentials is returned by CheckCredentials if credentials are invalid.
@@ -14,7 +13,7 @@ var ErrInvalidCredentials = errors.New("authentication error (invalid credential
 
 // CheckCredentials checks if credentials are valid, and returns ErrInvalidCredentials if not.
 func CheckCredentials(ctx context.Context, client osc.ClientInterface) error {
-	_, err := client.ReadVms(ctx, osc.ReadVmsRequest{DryRun: ptr.To(true)})
+	_, err := client.ReadVms(ctx, osc.ReadVmsRequest{DryRun: new(true)})
 	if err == nil {
 		return nil
 	}

@@ -10,8 +10,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/outscale/goutils/sdk/ptr"
-	osc "github.com/outscale/osc-sdk-go/v3/pkg/osc"
+	osc "github.com/outscale/osc-sdk-go/services/osc/v3"
 )
 
 func NewSecurityGroupBatcherByID(interval time.Duration, client osc.ClientInterface) *BatcherByID[osc.SecurityGroup] {
@@ -20,7 +19,7 @@ func NewSecurityGroupBatcherByID(interval time.Duration, client osc.ClientInterf
 			Filters: &osc.FiltersSecurityGroup{
 				SecurityGroupIds: &ids,
 			},
-			ResultsPerPage: ptr.To(len(ids)),
+			ResultsPerPage: new(len(ids)),
 		}
 		resp, err := client.ReadSecurityGroups(ctx, req)
 		if err != nil {
@@ -56,7 +55,7 @@ func NewSubnetBatcherByID(interval time.Duration, client osc.ClientInterface) *B
 			Filters: &osc.FiltersSubnet{
 				SubnetIds: &ids,
 			},
-			ResultsPerPage: ptr.To(len(ids)),
+			ResultsPerPage: new(len(ids)),
 		}
 		resp, err := client.ReadSubnets(ctx, req)
 		if err != nil {
@@ -92,7 +91,7 @@ func NewNetBatcherByID(interval time.Duration, client osc.ClientInterface) *Batc
 			Filters: &osc.FiltersNet{
 				NetIds: &ids,
 			},
-			ResultsPerPage: ptr.To(len(ids)),
+			ResultsPerPage: new(len(ids)),
 		}
 		resp, err := client.ReadNets(ctx, req)
 		if err != nil {
@@ -128,7 +127,7 @@ func NewSnapshotBatcherByID(interval time.Duration, client osc.ClientInterface) 
 			Filters: &osc.FiltersSnapshot{
 				SnapshotIds: &ids,
 			},
-			ResultsPerPage: ptr.To(len(ids)),
+			ResultsPerPage: new(len(ids)),
 		}
 		resp, err := client.ReadSnapshots(ctx, req)
 		if err != nil {
@@ -164,7 +163,7 @@ func NewVolumeBatcherByID(interval time.Duration, client osc.ClientInterface) *B
 			Filters: &osc.FiltersVolume{
 				VolumeIds: &ids,
 			},
-			ResultsPerPage: ptr.To(len(ids)),
+			ResultsPerPage: new(len(ids)),
 		}
 		resp, err := client.ReadVolumes(ctx, req)
 		if err != nil {
@@ -200,7 +199,7 @@ func NewVmBatcherByID(interval time.Duration, client osc.ClientInterface) *Batch
 			Filters: &osc.FiltersVm{
 				VmIds: &ids,
 			},
-			ResultsPerPage: ptr.To(len(ids)),
+			ResultsPerPage: new(len(ids)),
 		}
 		resp, err := client.ReadVms(ctx, req)
 		if err != nil {

@@ -6,8 +6,7 @@ import (
 	"github.com/outscale/goutils/k8s/sdk"
 	"github.com/outscale/goutils/k8s/tags"
 	"github.com/outscale/goutils/sdk/mocks_osc"
-	"github.com/outscale/goutils/sdk/ptr"
-	"github.com/outscale/osc-sdk-go/v3/pkg/osc"
+	"github.com/outscale/osc-sdk-go/services/osc/v3"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
@@ -23,7 +22,7 @@ func TestAllocateIPFromPool(t *testing.T) {
 				TagValues: &[]string{"foo"},
 			},
 		})).Return(&osc.ReadPublicIpsResponse{PublicIps: &[]osc.PublicIp{
-			{PublicIpId: "bar", LinkPublicIpId: ptr.To("bar")},
+			{PublicIpId: "bar", LinkPublicIpId: new("bar")},
 			{PublicIpId: "baz"},
 		}}, nil)
 
@@ -53,8 +52,8 @@ func TestAllocateIPFromPool(t *testing.T) {
 				TagValues: &[]string{"foo"},
 			},
 		})).Return(&osc.ReadPublicIpsResponse{PublicIps: &[]osc.PublicIp{
-			{PublicIpId: "bar", LinkPublicIpId: ptr.To("bar")},
-			{PublicIpId: "baz", LinkPublicIpId: ptr.To("baz")},
+			{PublicIpId: "bar", LinkPublicIpId: new("bar")},
+			{PublicIpId: "baz", LinkPublicIpId: new("baz")},
 		}}, nil)
 
 		_, err := sdk.AllocateIPFromPool(t.Context(), "foo", mockSDK)

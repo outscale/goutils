@@ -11,9 +11,9 @@ import (
 	"time"
 
 	"github.com/outscale/goutils/sdk/sanitize"
-	"github.com/outscale/osc-sdk-go/v3/pkg/oks"
+	"github.com/outscale/osc-sdk-go/services/oks/v3"
+	"github.com/outscale/osc-sdk-go/services/osc/v3"
 	"github.com/outscale/osc-sdk-go/v3/pkg/options"
-	"github.com/outscale/osc-sdk-go/v3/pkg/osc"
 	"github.com/outscale/osc-sdk-go/v3/pkg/profile"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -65,8 +65,8 @@ func testOscClient(t *testing.T, l testLogger, resp any) *osc.Client {
 		AccessKey: "foo",
 		SecretKey: sk,
 		Region:    "foo",
-		Endpoints: profile.Endpoint{
-			API: server.URL,
+		Endpoints: map[profile.OscService]string{
+			profile.OscServiceApi: server.URL,
 		},
 	}, options.WithLogging(l))
 	require.NoError(t, err)
@@ -86,8 +86,8 @@ func testOksClient(t *testing.T, l testLogger, resp any) *oks.Client {
 		AccessKey: "foo",
 		SecretKey: sk,
 		Region:    "foo",
-		Endpoints: profile.Endpoint{
-			OKS: server.URL,
+		Endpoints: map[profile.OscService]string{
+			profile.OscServiceOKS: server.URL,
 		},
 	}, options.WithLogging(l))
 	require.NoError(t, err)

@@ -11,7 +11,7 @@ import (
 	k8slog "github.com/outscale/goutils/k8s/log"
 	"github.com/outscale/goutils/sdk/batch"
 	"github.com/outscale/goutils/sdk/log"
-	osc "github.com/outscale/osc-sdk-go/v3/pkg/osc"
+	osc "github.com/outscale/osc-sdk-go/services/osc/v3"
 )
 
 var ErrNotFound = batch.ErrNotFound

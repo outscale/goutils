@@ -15,7 +15,7 @@ import (
 
 	"github.com/outscale/goutils/sdk/batch"
 	"github.com/outscale/goutils/sdk/mocks_osc"
-	"github.com/outscale/osc-sdk-go/v3/pkg/osc"
+	"github.com/outscale/osc-sdk-go/services/osc/v3"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
@@ -35,7 +35,7 @@ func TestBatcherById_Volumes(t *testing.T) {
 		}}, nil).MinTimes(1)
 
 		rw := batch.NewVolumeBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 99*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 99*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -64,7 +64,7 @@ func TestBatcherById_Volumes(t *testing.T) {
 		mockSDK.EXPECT().ReadVolumes(gomock.Any(), gomock.Any()).Return(&osc.ReadVolumesResponse{Volumes: &[]osc.Volume{}}, nil).MinTimes(1)
 
 		rw := batch.NewVolumeBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 99*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 99*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -83,7 +83,7 @@ func TestBatcherById_Volumes(t *testing.T) {
 		}}, nil).MinTimes(1)
 
 		rw := batch.NewVolumeBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -108,7 +108,7 @@ func TestBatcherSameQuery_Volumes(t *testing.T) {
 		mockSDK := mocks_osc.NewMockClient(mockCtrl)
 		mockSDK.EXPECT().ReadVolumes(gomock.Any(), gomock.Eq(req)).Return(&osc.ReadVolumesResponse{Volumes: res}, nil)
 		rw := batch.NewVolumeBatcherSameQuery(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -139,7 +139,7 @@ func TestBatcherById_Snapshots(t *testing.T) {
 		}}, nil).MinTimes(1)
 
 		rw := batch.NewSnapshotBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -168,7 +168,7 @@ func TestBatcherById_Snapshots(t *testing.T) {
 		mockSDK.EXPECT().ReadSnapshots(gomock.Any(), gomock.Any()).Return(&osc.ReadSnapshotsResponse{Snapshots: &[]osc.Snapshot{}}, nil).MinTimes(1)
 
 		rw := batch.NewSnapshotBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 99*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 99*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -187,7 +187,7 @@ func TestBatcherById_Snapshots(t *testing.T) {
 		}}, nil).MinTimes(1)
 
 		rw := batch.NewSnapshotBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -212,7 +212,7 @@ func TestBatcherSameQuery_Snapshots(t *testing.T) {
 		mockSDK := mocks_osc.NewMockClient(mockCtrl)
 		mockSDK.EXPECT().ReadSnapshots(gomock.Any(), gomock.Eq(req)).Return(&osc.ReadSnapshotsResponse{Snapshots: res}, nil)
 		rw := batch.NewSnapshotBatcherSameQuery(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -243,7 +243,7 @@ func TestBatcherById_Vms(t *testing.T) {
 		}}, nil).MinTimes(1)
 
 		rw := batch.NewVmBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 99*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 99*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -272,7 +272,7 @@ func TestBatcherById_Vms(t *testing.T) {
 		mockSDK.EXPECT().ReadVms(gomock.Any(), gomock.Any()).Return(&osc.ReadVmsResponse{Vms: &[]osc.Vm{}}, nil).MinTimes(1)
 
 		rw := batch.NewVmBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 99*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 99*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -291,7 +291,7 @@ func TestBatcherById_Vms(t *testing.T) {
 		}}, nil).MinTimes(1)
 
 		rw := batch.NewVmBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -316,7 +316,7 @@ func TestBatcherSameQuery_Vms(t *testing.T) {
 		mockSDK := mocks_osc.NewMockClient(mockCtrl)
 		mockSDK.EXPECT().ReadVms(gomock.Any(), gomock.Eq(req)).Return(&osc.ReadVmsResponse{Vms: res}, nil)
 		rw := batch.NewVmBatcherSameQuery(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -347,7 +347,7 @@ func TestBatcherById_SGs(t *testing.T) {
 		}}, nil).MinTimes(1)
 
 		rw := batch.NewSecurityGroupBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 99*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 99*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -376,7 +376,7 @@ func TestBatcherById_SGs(t *testing.T) {
 		mockSDK.EXPECT().ReadSecurityGroups(gomock.Any(), gomock.Any()).Return(&osc.ReadSecurityGroupsResponse{SecurityGroups: &[]osc.SecurityGroup{}}, nil).MinTimes(1)
 
 		rw := batch.NewSecurityGroupBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 99*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 99*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -395,7 +395,7 @@ func TestBatcherById_SGs(t *testing.T) {
 		}}, nil).MinTimes(1)
 
 		rw := batch.NewSecurityGroupBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -420,7 +420,7 @@ func TestBatcherSameQuery_SGs(t *testing.T) {
 		mockSDK := mocks_osc.NewMockClient(mockCtrl)
 		mockSDK.EXPECT().ReadSecurityGroups(gomock.Any(), gomock.Eq(req)).Return(&osc.ReadSecurityGroupsResponse{SecurityGroups: res}, nil)
 		rw := batch.NewSecurityGroupBatcherSameQuery(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -450,7 +450,7 @@ func TestBatcherById_Nets(t *testing.T) {
 		}}, nil).MinTimes(1)
 
 		rw := batch.NewNetBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 99*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 99*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -479,7 +479,7 @@ func TestBatcherById_Nets(t *testing.T) {
 		mockSDK.EXPECT().ReadNets(gomock.Any(), gomock.Any()).Return(&osc.ReadNetsResponse{Nets: &[]osc.Net{}}, nil).MinTimes(1)
 
 		rw := batch.NewNetBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 99*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 99*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -498,7 +498,7 @@ func TestBatcherById_Nets(t *testing.T) {
 		}}, nil).MinTimes(1)
 
 		rw := batch.NewNetBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -523,7 +523,7 @@ func TestBatcherSameQuery_Nets(t *testing.T) {
 		mockSDK := mocks_osc.NewMockClient(mockCtrl)
 		mockSDK.EXPECT().ReadNets(gomock.Any(), gomock.Eq(req)).Return(&osc.ReadNetsResponse{Nets: res}, nil)
 		rw := batch.NewNetBatcherSameQuery(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -553,7 +553,7 @@ func TestBatcherById_Subnets(t *testing.T) {
 		}}, nil).MinTimes(1)
 
 		rw := batch.NewSubnetBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 99*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 99*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -582,7 +582,7 @@ func TestBatcherById_Subnets(t *testing.T) {
 		mockSDK.EXPECT().ReadSubnets(gomock.Any(), gomock.Any()).Return(&osc.ReadSubnetsResponse{Subnets: &[]osc.Subnet{}}, nil).MinTimes(1)
 
 		rw := batch.NewSubnetBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 99*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 99*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -601,7 +601,7 @@ func TestBatcherById_Subnets(t *testing.T) {
 		}}, nil).MinTimes(1)
 
 		rw := batch.NewSubnetBatcherByID(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 
@@ -626,7 +626,7 @@ func TestBatcherSameQuery_Subnets(t *testing.T) {
 		mockSDK := mocks_osc.NewMockClient(mockCtrl)
 		mockSDK.EXPECT().ReadSubnets(gomock.Any(), gomock.Eq(req)).Return(&osc.ReadSubnetsResponse{Subnets: res}, nil)
 		rw := batch.NewSubnetBatcherSameQuery(time.Second, mockSDK)
-		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 		defer cancel()
 		go rw.Run(ctx)
 

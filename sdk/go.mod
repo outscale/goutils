@@ -7,7 +7,9 @@ toolchain go1.27.4
 require (
 	github.com/fatih/structtag v1.2.0
 	github.com/jarcoal/httpmock v1.4.2
-	github.com/outscale/osc-sdk-go/v3 v3.0.0-rc.6
+	github.com/outscale/osc-sdk-go/services/oks/v3 v3.0.0-rc.7
+	github.com/outscale/osc-sdk-go/services/osc/v3 v3.0.0-rc.7
+	github.com/outscale/osc-sdk-go/v3 v3.0.0-rc.7
 	github.com/samber/lo v1.53.0
 	github.com/stretchr/testify v1.12.1
 	go.uber.org/mock v0.6.0
@@ -15,14 +17,14 @@ require (
 )
 
 require (
-	dario.cat/mergo v1.0.2 // indirect
 	github.com/apapsch/go-jsonmerge/v2 v2.0.0 // indirect
-	github.com/aws/smithy-go/aws-http-auth v1.2.1 // indirect
+	github.com/aws/smithy-go/aws-http-auth v1.2.2 // indirect
 	github.com/benbjohnson/clock v1.3.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/hashicorp/go-cleanhttp v0.5.2 // indirect
 	github.com/hashicorp/go-retryablehttp v0.7.8 // indirect
-	github.com/oapi-codegen/runtime v1.7.0 // indirect
+	github.com/mattn/go-colorable v0.1.14 // indirect
+	github.com/oapi-codegen/runtime v1.9.1 // indirect
 	go.uber.org/ratelimit v0.3.1 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
 	golang.org/x/mod v0.43.0 // indirect

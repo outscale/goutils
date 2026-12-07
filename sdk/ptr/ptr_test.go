@@ -31,7 +31,7 @@ func TestFromMap(t *testing.T) {
 	var m map[string]string
 	m = ptr.FromMap(m)
 	require.NotNil(t, m)
-	assert.Equal(t, "", m["foo"])
+	assert.Empty(t, m["foo"])
 	m = ptr.FromMap(map[string]string{"foo": "bar"})
 	assert.Equal(t, "bar", m["foo"])
 }

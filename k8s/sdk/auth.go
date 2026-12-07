@@ -8,7 +8,7 @@ import (
 	"context"
 
 	"github.com/outscale/goutils/sdk/auth"
-	"github.com/outscale/osc-sdk-go/v3/pkg/osc"
+	"github.com/outscale/osc-sdk-go/services/osc/v3"
 	"k8s.io/klog/v2"
 )
 

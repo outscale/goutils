@@ -6,6 +6,7 @@ SPDX-License-Identifier: BSD-3-Clause
 package ptr
 
 // To returns a pointer to a value.
+//
 // Deprecated: use new.
 //
 //go:fix inline
