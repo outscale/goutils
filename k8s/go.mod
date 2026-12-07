@@ -6,7 +6,7 @@ toolchain go1.27.4
 
 require (
 	dario.cat/mergo v1.0.2
-	github.com/outscale/goutils/sdk v0.0.10
+	github.com/outscale/goutils/sdk v0.0.13
 	github.com/outscale/osc-sdk-go/services/osc/v3 v3.0.0-rc.7
 	github.com/outscale/osc-sdk-go/v3 v3.0.0-rc.7
 	github.com/spf13/pflag v1.0.10
@@ -15,7 +15,7 @@ require (
 	k8s.io/klog/v2 v2.140.0
 )
 
-replace github.com/outscale/goutils/sdk => ../sdk
+// replace github.com/outscale/goutils/sdk => ../sdk
 
 require (
 	github.com/aws/smithy-go/aws-http-auth v1.2.2 // indirect
