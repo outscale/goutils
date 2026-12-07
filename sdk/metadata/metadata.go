@@ -162,26 +162,45 @@ func (s *Service) GetDeviceMappings(ctx context.Context) (map[string]string, err
 	return s.fetchKeyValue(ctx, DeviceMapping)
 }
 
+func (s *Service) GetDevices(ctx context.Context) ([]string, error) {
+	return s.fetchList(ctx, DeviceMapping)
+}
+
 func (s *Service) GetTags(ctx context.Context) (map[string]string, error) {
 	return s.fetchKeyValue(ctx, Tags)
 }
 
-func (s *Service) fetchKeyValue(ctx context.Context, p string) (map[string]string, error) {
+func (s *Service) fetchList(ctx context.Context, p string) ([]string, error) {
 	res, err := s.fetch(ctx, p)
 	if err != nil {
 		return nil, err
 	}
-	kv := make(map[string]string)
+	var l []string
 	scan := bufio.NewScanner(strings.NewReader(res))
 	for scan.Scan() {
-		res, err := s.fetch(ctx, path.Join(p, scan.Text()))
 		if err != nil {
 			return nil, err
 		}
-		kv[scan.Text()] = res
+		l = append(l, scan.Text())
 	}
 	if scan.Err() != nil {
 		return nil, scan.Err()
+	}
+	return l, nil
+}
+
+func (s *Service) fetchKeyValue(ctx context.Context, p string) (map[string]string, error) {
+	ks, err := s.fetchList(ctx, p)
+	if err != nil {
+		return nil, err
+	}
+	kv := make(map[string]string)
+	for _, k := range ks {
+		res, err := s.fetch(ctx, path.Join(p, k))
+		if err != nil {
+			return nil, err
+		}
+		kv[k] = res
 	}
 	return kv, nil
 }
@@ -302,6 +321,11 @@ func GetPlacementServer(ctx context.Context) (string, error) {
 // GetDeviceMappings fetches the device mapping of the VM.
 func GetDeviceMappings(ctx context.Context) (map[string]string, error) {
 	return DefaultService.GetDeviceMappings(ctx)
+}
+
+// GetDevices fetches the list of devices. The list will include the root volume twice (once as root, once as ami).
+func GetDevices(ctx context.Context) ([]string, error) {
+	return DefaultService.GetDevices(ctx)
 }
 
 // GetTags fetches the tags of the VM.
