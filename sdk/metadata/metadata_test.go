@@ -92,6 +92,15 @@ func TestGetDeviceMapping(t *testing.T) {
 	assert.NotEmpty(t, mapping)
 	assert.NotEmpty(t, mapping["root"])
 	assert.NotEmpty(t, mapping["ami"])
+	assert.Equal(t, mapping["root"], mapping["ami"])
+}
+
+func TestGetDevices(t *testing.T) {
+	mapping, err := metadata.GetDevices(t.Context())
+	require.NoError(t, err)
+	assert.NotEmpty(t, mapping)
+	assert.Contains(t, mapping, "root")
+	assert.Contains(t, mapping, "ami")
 }
 
 func TestNicMeta(t *testing.T) {
