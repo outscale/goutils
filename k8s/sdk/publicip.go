@@ -11,14 +11,12 @@ import (
 	"math/rand/v2"
 
 	"github.com/outscale/goutils/k8s/tags"
-	"github.com/outscale/osc-sdk-go/v3/pkg/osc"
+	"github.com/outscale/osc-sdk-go/services/osc/v3"
 	"k8s.io/klog/v2"
 )
 
-var (
-	// ErrEmptyPool is returned when one requests an API from an empty pool.
-	ErrEmptyPool = errors.New("no available IP in pool")
-)
+// ErrEmptyPool is returned when one requests an API from an empty pool.
+var ErrEmptyPool = errors.New("no available IP in pool")
 
 func AllocateIPFromPool(ctx context.Context, pool string, c osc.ClientInterface) (*osc.PublicIp, error) {
 	log := klog.FromContext(ctx)

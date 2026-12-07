@@ -23,10 +23,10 @@ func (s serviceFieldMap) sensivityFor(typ int, service, attribute string) string
 	return s[typ][service][attribute]
 }
 
-//go:generate go run generate/main.go -package github.com/outscale/osc-sdk-go/v3/pkg/osc --suffix Request --output http_oapi_request.go --service oapi --type Request
-//go:generate go run generate/main.go -package github.com/outscale/osc-sdk-go/v3/pkg/osc --suffix Response --output http_oapi_response.go --service oapi --type Response
-//go:generate go run generate/main.go -package github.com/outscale/osc-sdk-go/v3/pkg/oks --suffix Request --output http_oks_request.go --service oks --type Request
-//go:generate go run generate/main.go -package github.com/outscale/osc-sdk-go/v3/pkg/oks --suffix Response --output http_oks_response.go --service oks --type Response
+//go:generate go run generate/main.go -package github.com/outscale/osc-sdk-go/services/osc/v3 --suffix Request --output http_oapi_request.go --service oapi --type Request
+//go:generate go run generate/main.go -package github.com/outscale/osc-sdk-go/services/osc/v3 --suffix Response --output http_oapi_response.go --service oapi --type Response
+//go:generate go run generate/main.go -package github.com/outscale/osc-sdk-go/services/oks/v3 --suffix Request --output http_oks_request.go --service oks --type Request
+//go:generate go run generate/main.go -package github.com/outscale/osc-sdk-go/services/oks/v3 --suffix Response --output http_oks_response.go --service oks --type Response
 var serviceFields = serviceFieldMap{
 	Request:  {},
 	Response: {},
@@ -79,7 +79,7 @@ func getService(h http.Header) string {
 		if key == "Credential" {
 			creds := strings.Split(value, "/")
 			switch {
-			case len(creds) < 4 || creds[3] == "osc":
+			case len(creds) < 4 || creds[3] == "osc" || creds[3] == "api":
 				return "oapi"
 			default:
 				return creds[3]

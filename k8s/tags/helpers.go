@@ -8,7 +8,7 @@ package tags
 import (
 	"github.com/outscale/goutils/k8s/role"
 	"github.com/outscale/goutils/sdk/tags"
-	"github.com/outscale/osc-sdk-go/v3/pkg/osc"
+	"github.com/outscale/osc-sdk-go/services/osc/v3"
 )
 
 // GetClusterID fetches the cluster ID from tags.

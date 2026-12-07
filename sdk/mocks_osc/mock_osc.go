@@ -14,8 +14,8 @@ import (
 	io "io"
 	reflect "reflect"
 
+	osc "github.com/outscale/osc-sdk-go/services/osc/v3"
 	middleware "github.com/outscale/osc-sdk-go/v3/pkg/middleware"
-	osc "github.com/outscale/osc-sdk-go/v3/pkg/osc"
 	gomock "go.uber.org/mock/gomock"
 )
 
