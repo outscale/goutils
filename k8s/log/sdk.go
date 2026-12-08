@@ -21,6 +21,9 @@ import (
 const maxResponseLength = 500
 
 func cleanBody(r io.ReadCloser) (string, error) {
+	if r == nil {
+		return "", nil
+	}
 	defer r.Close() //nolint:errcheck
 	buf, err := io.ReadAll(r)
 	if err != nil {
