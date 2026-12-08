@@ -12,7 +12,7 @@ import (
 
 	"dario.cat/mergo"
 	"github.com/outscale/goutils/k8s/log"
-	"github.com/outscale/goutils/sdk/metadata"
+	"github.com/outscale/osc-sdk-go/services/metadata/v3"
 	"github.com/outscale/osc-sdk-go/services/osc/v3"
 	"github.com/outscale/osc-sdk-go/v3/pkg/middleware"
 	"github.com/outscale/osc-sdk-go/v3/pkg/options"
@@ -21,8 +21,12 @@ import (
 
 // NewSDKClient builds a new SDK client, querying the metadata server is OSC_REGION is not set,
 // configuring backoff & ratelimiter based on opts, and checking credentials.
-func NewSDKClient(ctx context.Context, ua string, opts ...Options) (*profile.Profile, osc.ClientInterface, error) {
-	prof, err := profile.NewWith(metadata.SetProfileDefaults(ctx))
+func NewSDKClient(ctx context.Context, ua string, opts ...Options) (*profile.Profile, *osc.Client, error) {
+	metadataClient, err := NewMetadataClient(ctx, ua, opts...)
+	if err != nil {
+		return nil, nil, err
+	}
+	prof, err := profile.NewWith(metadata.WithDefaultRegionFromMetadata(ctx, metadataClient))
 	if err != nil {
 		return nil, nil, fmt.Errorf("load config: %w", err)
 	}

@@ -4,24 +4,25 @@ import (
 	"net/http"
 	"path"
 	"strings"
+	"testing"
 
 	"github.com/jarcoal/httpmock"
-	"github.com/outscale/goutils/sdk/metadata"
-	"github.com/samber/lo"
+	"github.com/outscale/osc-sdk-go/services/metadata/v3"
+	"github.com/outscale/osc-sdk-go/v3/pkg/middleware"
+	"github.com/stretchr/testify/require"
 )
 
-var mockClient *http.Client
-
-func Setup() {
-	mockClient = &http.Client{Transport: http.DefaultTransport.(*http.Transport).Clone()}
+// NewClient returns a metadata client based on a HTTP mock.
+func NewClient(t *testing.T) *metadata.Client {
+	t.Helper()
+	mockClient := &http.Client{Transport: http.DefaultTransport.(*http.Transport).Clone()}
 	httpmock.ActivateNonDefault(mockClient)
-	metadata.DefaultService = metadata.NewService(mockClient)
-}
-
-func Teardown() {
-	if mockClient != nil {
+	c, err := metadata.NewClient(middleware.WithBaseTransport(mockClient.Transport))
+	require.NoError(t, err)
+	t.Cleanup(func() {
 		httpmock.DeactivateNonDefault(mockClient)
-	}
+	})
+	return c
 }
 
 func mock(k, v string) {
@@ -53,8 +54,10 @@ func MockDevideMappings(mappings map[string]string) {
 	}
 	mappings["root"] = "/dev/sda1"
 	mappings["ami"] = "/dev/sda1"
+	lst := make([]string, 0, len(mappings))
 	for k, v := range mappings {
 		mock(path.Join(metadata.DeviceMapping, k), v)
+		lst = append(lst, k)
 	}
-	mock(metadata.DeviceMapping, strings.Join(lo.Keys(mappings), "\n"))
+	mock(metadata.DeviceMapping, strings.Join(lst, "\n"))
 }
