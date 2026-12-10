@@ -7,8 +7,9 @@ toolchain go1.27.4
 require (
 	dario.cat/mergo v1.0.2
 	github.com/outscale/goutils/sdk v0.0.13
-	github.com/outscale/osc-sdk-go/services/osc/v3 v3.0.0-rc.7
-	github.com/outscale/osc-sdk-go/v3 v3.0.0-rc.7
+	github.com/outscale/osc-sdk-go/services/metadata/v3 v3.0.0-rc.8
+	github.com/outscale/osc-sdk-go/services/osc/v3 v3.0.0-rc.8
+	github.com/outscale/osc-sdk-go/v3 v3.0.0-rc.8
 	github.com/spf13/pflag v1.0.10
 	github.com/stretchr/testify v1.12.1
 	go.uber.org/mock v0.6.0
