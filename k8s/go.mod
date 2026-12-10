@@ -10,7 +10,7 @@ require (
 	github.com/outscale/osc-sdk-go/services/metadata/v3 v3.0.0-rc.8
 	github.com/outscale/osc-sdk-go/services/osc/v3 v3.0.0-rc.8
 	github.com/outscale/osc-sdk-go/v3 v3.0.0-rc.8.0.20261208133823-95f8f19b5842
-	github.com/spf13/pflag v1.0.10
+	github.com/spf13/pflag v1.1.0
 	github.com/stretchr/testify v1.12.1
 	go.uber.org/mock v0.6.0
 	k8s.io/klog/v2 v2.140.0
