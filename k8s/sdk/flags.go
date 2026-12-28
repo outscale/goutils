@@ -21,6 +21,8 @@ const (
 	DefaultRetryWaitMax = 30 * time.Second
 	// DefaultRetryCount defines the max number of retries.
 	DefaultRetryCount = 5
+	// DefaultReadInterval is the default interval for batchers.
+	DefaultReadInterval = 2 * time.Second
 )
 
 // Options defines the SDK options (rate limit & backoff)
@@ -28,6 +30,8 @@ type Options struct {
 	RateLimit                  int
 	RetryWaitMin, RetryWaitMax time.Duration
 	RetryCount                 int
+
+	ReadInterval time.Duration
 
 	NoCheckAuth bool
 }
@@ -38,6 +42,7 @@ func (o *Options) AddFlags(fs *pflag.FlagSet) {
 	fs.DurationVar(&o.RetryWaitMin, "oapi-retry-wait-min", DefaultRetryWaitMin, "Minimum wait between retries")
 	fs.DurationVar(&o.RetryWaitMax, "oapi-retry-wait-max", DefaultRetryWaitMax, "Maximum wait between retries")
 	fs.IntVar(&o.RetryCount, "oapi-retry-count", DefaultRetryCount, "Maximum number of retries")
+	fs.DurationVar(&o.ReadInterval, "oapi-read-interval", DefaultReadInterval, "Interval between batched requests")
 }
 
 func (o *Options) middleware() []middleware.MiddlewareChainOption {
