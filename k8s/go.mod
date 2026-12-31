@@ -5,7 +5,7 @@ go 1.27.0
 toolchain go1.27.4
 
 require (
-	dario.cat/mergo v1.0.2
+	dario.cat/mergo v1.1.0
 	github.com/outscale/goutils/sdk v0.0.15
 	github.com/outscale/osc-sdk-go/services/metadata/v3 v3.0.0
 	github.com/outscale/osc-sdk-go/services/osc/v3 v3.0.0
